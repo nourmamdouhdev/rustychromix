@@ -17,7 +17,10 @@ jobs:
       CARGO_TARGET_DIR: ${{ github.workspace }}\target
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - name: Rust
+        run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --no-self-update
 
       - name: Tag matches Cargo.toml
         run: |
@@ -35,8 +38,14 @@ jobs:
       - name: Build
         run: |
           $repo = "https://github.com/$env:GITHUB_REPOSITORY"
-          ./release.ps1 -Site "$repo/releases/latest/download" -Page "$repo/releases/latest" `
-            -InnoSetup "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" -Redist "$env:RUNNER_TEMP\redist"
+          try {
+            ./release.ps1 -Site "$repo/releases/latest/download" -Page "$repo/releases/latest" `
+              -InnoSetup "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" -Redist "$env:RUNNER_TEMP\redist" *>&1 | Tee-Object -Variable log
+          } catch {
+            # Shown on the run's page, so the reason can be read without opening the log.
+            "::error::$((@($log | Select-Object -Last 25) + "$_") -join '%0A')"
+            exit 1
+          }
 
       - name: The program needs no MinGW DLLs
         run: |
