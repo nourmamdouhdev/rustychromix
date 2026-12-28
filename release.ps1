@@ -74,9 +74,9 @@ Sign-File $setup
 $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
 $size = '{0:n1} MB' -f ((Get-Item $setup).Length / 1MB)
 $utf8 = New-Object Text.UTF8Encoding $false
-foreach ($page in Get-ChildItem site -File -Filter *.html) {
-  $html = [IO.File]::ReadAllText($page.FullName).Replace('{{version}}', $version).Replace('{{sha256}}', $hash).Replace('{{size}}', $size)
-  [IO.File]::WriteAllText("$dist\site\$($page.Name)", $html, $utf8)
+foreach ($file in Get-ChildItem site -File -Filter *.html) {
+  $html = [IO.File]::ReadAllText($file.FullName).Replace('{{version}}', $version).Replace('{{sha256}}', $hash).Replace('{{size}}', $size)
+  [IO.File]::WriteAllText("$dist\site\$($file.Name)", $html, $utf8)
 }
 Copy-Item assets\icon.png, assets\icon.ico "$dist\site"
 if ($Site) {
