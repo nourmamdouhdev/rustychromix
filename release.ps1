@@ -29,7 +29,7 @@ foreach ($dir in $stage, $dist) {
 New-Item -ItemType Directory $Redist, "$dist\site" -Force | Out-Null
 
 $runtime = Join-Path $Redist 'MicrosoftEdgeWebview2Setup.exe'
-if (-not (Test-Path $runtime)) { Run { curl.exe -sSfL -o $runtime 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' } }
+if (-not (Test-Path $runtime)) { Run { curl.exe -sSfL --retry 6 --retry-all-errors -o $runtime 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' } }
 $signature = Get-AuthenticodeSignature $runtime
 if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
   throw "$runtime is not signed by Microsoft"
@@ -37,7 +37,7 @@ if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notm
 $loaderLicense = Join-Path $Redist 'webview2-license.txt'
 if (-not (Test-Path $loaderLicense)) {
   $package = Join-Path $Redist 'webview2.zip'
-  Run { curl.exe -sSfL -o $package 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2' }
+  Run { curl.exe -sSfL --retry 6 --retry-all-errors -o $package 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2' }
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $zip = [IO.Compression.ZipFile]::OpenRead($package)
   try { [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry('LICENSE.txt'), $loaderLicense) } finally { $zip.Dispose() }
@@ -53,7 +53,7 @@ Sign-File "$stage\rustychromix.exe"
 $docs = Join-Path (rustc --print sysroot) 'share\doc'
 $mingwLicense = Join-Path $Redist 'mingw-w64-runtime-license.txt'
 if (-not (Test-Path $mingwLicense)) {
-  Run { curl.exe -sSfL -o $mingwLicense 'https://raw.githubusercontent.com/mingw-w64/mingw-w64/master/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt' }
+  Run { curl.exe -sSfL --retry 6 --retry-all-errors -o $mingwLicense 'https://raw.githubusercontent.com/mingw-w64/mingw-w64/master/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt' }
 }
 $extra = @(
   "Microsoft Edge WebView2 Loader=$loaderLicense"
