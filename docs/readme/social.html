@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Source of social.png, GitHub's social preview (1280x640). Topic pages crop the top and bottom, so the content stays in the middle.
+     msedge --headless --screenshot=social.png --window-size=1280,640 --allow-file-access-from-files social.html -->
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; width: 1280px; height: 640px; overflow: hidden; color: #fff; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 50% 45%, #ff9a55 0, #f4622a 38%, #c93c16 75%, #a92c10 100%); }
+.hex { position: absolute; background: linear-gradient(145deg, #ffb27a, #e24d1c); clip-path: polygon(50% 0, 93.300% 25%, 93.300% 75%, 50% 100%, 6.700% 75%, 6.700% 25%); }
+.row { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 44px; }
+.row img { width: 190px; filter: drop-shadow(0 14px 26px #0006); }
+.badge { width: 210px; height: 210px; border-radius: 50px; background: #202124; display: grid; place-items: center; box-shadow: 0 20px 45px #5a120066; }
+.badge img { width: 150px; filter: none; }
+h1 { font-size: 112px; line-height: 1; letter-spacing: -4px; font-weight: 700; }
+p { font-size: 32px; margin-top: 16px; color: #fff; }
+</style>
+<div class="hex" style="width:260px;height:260px;left:-90px;top:80px;opacity:.55"></div>
+<div class="hex" style="width:150px;height:150px;left:95px;top:420px;opacity:.4"></div>
+<div class="hex" style="width:90px;height:90px;left:190px;top:130px;opacity:.3"></div>
+<div class="hex" style="width:280px;height:280px;right:-110px;top:330px;opacity:.55"></div>
+<div class="hex" style="width:140px;height:140px;right:70px;top:120px;opacity:.4"></div>
+<div class="hex" style="width:80px;height:80px;right:215px;top:455px;opacity:.3"></div>
+<div class="row">
+  <div class="badge"><img src="../../assets/icon.svg"></div>
+  <div>
+    <h1>Rustychromix</h1>
+    <p>A light Windows browser, written in Rust</p>
+  </div>
+</div>
