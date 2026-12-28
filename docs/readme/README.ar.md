@@ -17,11 +17,9 @@
   <a href="https://github.com/nourmamdouhdev/rustychromix/releases/latest/download/RustychromixSetup.exe"><img alt="تنزيل لويندوز" src="https://img.shields.io/badge/Download_for_Windows-FF6A1A?style=for-the-badge&logo=windows11&logoColor=white"></a>
 </p>
 
-> [!WARNING]
 > **قد يعرض ويندوز رسالة "Windows protected your PC" عند فتح ملف التثبيت.** السبب أن الملف غير موقّع رقميًا بعد، فلا يعرف ويندوز
 > الناشر. اضغط **More info** ثم **Run anyway**. ستجد قيمة SHA-256 للملف في ملاحظات كل إصدار لتتأكد أنه الملف نفسه.
 
-> [!IMPORTANT]
 > **نزّل Rustychromix من صفحة [الإصدارات](https://github.com/nourmamdouhdev/rustychromix/releases) في هذا المستودع فقط.** يخبرك المتصفح
 > عند صدور نسخة جديدة ويفتح لك هذه الصفحة، ولا يثبّت شيئًا من تلقاء نفسه.
 
