@@ -29,10 +29,17 @@ const RESOURCES_URL: &str =
 const TRUSTED: u8 = 1;
 
 /// Name, URL, and whether the list may use uBlock's privileged scriptlets.
-const LISTS: [(&str, &str, bool); 5] = [
+const LISTS: [(&str, &str, bool); 8] = [
     ("easylist.txt", "https://easylist.to/easylist/easylist.txt", false),
     ("easyprivacy.txt", "https://easylist.to/easylist/easyprivacy.txt", false),
     ("ubo-filters.txt", "https://ublockorigin.github.io/uAssets/filters/filters.min.txt", true),
+    ("ubo-privacy.txt", "https://ublockorigin.github.io/uAssets/filters/privacy.min.txt", true),
+    ("ubo-badware.txt", "https://ublockorigin.github.io/uAssets/filters/badware.min.txt", true),
+    (
+        "peter-lowe.txt",
+        "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext",
+        false,
+    ),
     ("ubo-quick-fixes.txt", "https://ublockorigin.github.io/uAssets/filters/quick-fixes.min.txt", true),
     ("ubo-unbreak.txt", "https://ublockorigin.github.io/uAssets/filters/unbreak.min.txt", true),
 ];
@@ -132,7 +139,9 @@ fn decode_data_url(url: &str) -> Option<Verdict> {
 /// Runs on its own thread; calls `ready` with the cached engine and again after an update.
 /// Without `refresh`, lists are only downloaded when there are none yet.
 pub fn load(dir: &Path, refresh: bool, ready: impl Fn(Engine)) {
-    let cache = dir.join("engine.dat");
+    // The number changes with LISTS, so that an update of the browser fetches new lists at once.
+    let cache = dir.join("engine-2.dat");
+    let _ = fs::remove_file(dir.join("engine.dat"));
     let cached = fs::read(&cache).ok().and_then(|bytes| {
         let mut engine = Engine::new_with_filter_set(FilterSet::new(false));
         engine.deserialize(&bytes).ok()?;

@@ -201,7 +201,7 @@ Close the browser, then edit `settings.json` in that folder:
 There is no account, no advertising and no usage statistics, and we never receive your history. These connections are made without
 you opening a page:
 
-- **Filter lists** for Shields, from easylist.to, ublockorigin.github.io and raw.githubusercontent.com.
+- **Filter lists** for Shields, from easylist.to, ublockorigin.github.io, pgl.yoyo.org and raw.githubusercontent.com.
 - **Updates:** about once a day, the browser asks GitHub for the latest version number.
 - **WebView2** is Microsoft's. Its SmartScreen protection may send addresses and information about downloads to Microsoft, and it may
   send diagnostic data according to your Windows settings. See the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
@@ -234,7 +234,7 @@ Bug reports are welcome, above all from Windows 10 and from PCs with several dis
 ## Thanks
 
 [adblock-rust](https://github.com/brave/adblock-rust) by Brave is the engine behind Shields. The filters come from
-[EasyList](https://easylist.to) and [uBlock Origin](https://github.com/gorhill/uBlock), with uBlock's scriptlets as published by
+[EasyList](https://easylist.to), [uBlock Origin](https://github.com/gorhill/uBlock) and [Peter Lowe](https://pgl.yoyo.org/adservers/), with uBlock's scriptlets as published by
 [Ghostery](https://github.com/ghostery); the lists have their own licenses.
 
 Built with [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/), [windows-rs](https://github.com/microsoft/windows-rs),

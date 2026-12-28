@@ -562,7 +562,14 @@ impl View {
                     }
                     let response = match shields.check(&url, &source, kind(context)) {
                         Verdict::Allow => return Ok(()),
-                        Verdict::Block => respond(&environment, 403, "", b"")?,
+                        // A frame stays empty instead of showing an error page.
+                        Verdict::Block if context == COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT => {
+                            respond(&environment, 403, "", b"")?
+                        }
+                        // WebView2 cannot cancel a request, and pages can take any answer, even an error,
+                        // as a sign that the server was reached. Chromium refuses this redirect, so the
+                        // request fails like one without a connection.
+                        Verdict::Block => respond(&environment, 307, "Location: data:,", b"")?,
                         Verdict::Replace { mime, body } => {
                             let headers = format!("Content-Type: {mime}\r\nAccess-Control-Allow-Origin: *");
                             respond(&environment, 200, &headers, &body)?
