@@ -1,0 +1,45 @@
+Rustychromix Freeware License
+
+Copyright (c) 2026 nour mamdouh. All rights reserved.
+
+"The Software" means the Rustychromix program, its installer, its source code,
+its name and its icon. "The Author" is nour mamdouh.
+
+1. Free to use
+   Anyone may download, install and use the Rustychromix program free of
+   charge, on any number of computers, at home, at school or at work.
+
+2. Not allowed without the Author's written permission
+   a. Copying, changing, publishing or reusing the source code, or any part of
+      it, in another project. Being able to see source code does not give
+      permission to use it.
+   b. Selling or renting the Software, or charging for access to it.
+   c. Offering the program for download elsewhere, or passing on a changed
+      version. Please share a link to the official download page instead:
+      https://github.com/nourmamdouhdev/rustychromix/releases
+   d. Decompiling or reverse engineering the program, except where the law
+      allows it regardless of this license.
+   e. Using the name or icon of Rustychromix for another product.
+
+3. Third-party software
+   The program contains software by others, listed in
+   THIRD-PARTY-LICENSES.txt, which is installed with it. Those parts stay under
+   their own licenses. Nothing in this license limits the rights those licenses
+   give you, including the right to the source code of parts under the Mozilla
+   Public License 2.0, and to reverse engineering where they require it.
+   Microsoft Edge WebView2 is provided by Microsoft under its own terms.
+
+4. GitHub
+   Where the Software is published on GitHub, this license does not limit the
+   rights that GitHub's Terms of Service give to other GitHub users.
+
+5. Ending
+   This license ends if you break its terms. You must then stop using the
+   Software and delete your copies.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, THE
+   AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+   THE SOFTWARE OR ITS USE.

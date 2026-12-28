@@ -24,6 +24,7 @@
   <a href="https://github.com/nourmamdouhdev/rustychromix/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/nourmamdouhdev/rustychromix?label=download&labelColor=232326&color=ff6a1a"></a>
   <img alt="Windows 10 and 11, x64" src="https://img.shields.io/badge/Windows_10_%7C_11-x64-3d3d44?labelColor=232326">
   <img alt="Written in Rust" src="https://img.shields.io/badge/written_in-Rust-3d3d44?labelColor=232326">
+  <a href="LICENSE.txt"><img alt="License: free to use" src="https://img.shields.io/badge/license-free_to_use-3d3d44?labelColor=232326"></a>
   <img alt="Beta" src="https://img.shields.io/badge/status-beta-3d3d44?labelColor=232326">
 </p>
 
@@ -148,28 +149,6 @@ version; your tabs, bookmarks and history stay.
 
 </details>
 
-<details>
-<summary><b>Build from source</b></summary>
-
-You need [Rust](https://rustup.rs) and a MinGW-w64 toolchain on `PATH`, for example [WinLibs](https://winlibs.com). Visual Studio is
-not needed.
-
-```powershell
-git clone https://github.com/nourmamdouhdev/rustychromix
-cd rustychromix
-$env:CARGO_TARGET_DIR = 'target'   # the repository's default is a folder on drive D:
-cargo test
-cargo run --release
-```
-
-To run it somewhere else, copy `rustychromix.exe` together with `WebView2Loader.dll`.
-
-**Making a release:** raise `version` in `Cargo.toml`, commit, then push a tag with the same number, such as `v0.9.1`.
-[GitHub Actions](.github/workflows/release.yml) tests, builds and publishes the installer. `release.ps1` does the same build on your
-own PC; it also needs Node.js and [Inno Setup 6](https://jrsoftware.org/isinfo.php).
-
-</details>
-
 **Found a bug or have an idea?** Open an [issue](https://github.com/nourmamdouhdev/rustychromix/issues).
 
 ## Under the hood
@@ -230,21 +209,6 @@ you opening a page:
 </details>
 
 <details>
-<summary><b>Project layout</b></summary>
-
-| File | What it holds |
-|---|---|
-| `src/main.rs` | The window, tabs, commands and memory policy |
-| `src/view.rs` | WebView2: creating pages and turning their callbacks into events |
-| `src/ui.html` | The tab strip, address bar and menus |
-| `src/shields.rs` | Ad blocking and the filter lists |
-| `src/store.rs`, `src/nav.rs`, `src/pages.rs` | Saved data, addresses, and the built-in pages |
-| `src/update.rs`, `src/win.rs` | The update check, and Windows itself |
-| `installer/`, `release.ps1` | The installer and the release build |
-
-</details>
-
-<details>
 <summary><b>How it is made</b></summary>
 
 Rustychromix is written with AI coding tools, directed by one developer who decides what gets built and how it should behave.
@@ -277,5 +241,10 @@ Built with [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/),
 [webview2-rs](https://github.com/wravery/webview2-rs), [winit](https://github.com/rust-windowing/winit),
 [Inno Setup](https://jrsoftware.org/isinfo.php) and many more. The installed `THIRD-PARTY-LICENSES.txt` lists their licenses. The layout
 of this page follows [rustyfiles](https://github.com/gelenmedya/rustyfiles).
+
+## License
+
+Free for anyone to use, at home or at work. The source code is not open: it may not be copied, changed or reused without permission.
+See [LICENSE.txt](LICENSE.txt). The third-party parts keep their own licenses.
 
 Rustychromix is not affiliated with Google, Brave or Microsoft.

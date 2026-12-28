@@ -2,6 +2,8 @@
 name = "rustychromix"
 version = "0.9.0"
 edition = "2024"
+license-file = "LICENSE.txt"
+publish = false
 description = "A light Chrome/Brave-style browser for Windows, written in Rust on top of WebView2"
 
 [dependencies]

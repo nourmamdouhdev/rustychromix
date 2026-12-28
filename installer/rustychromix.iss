@@ -19,6 +19,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 AppMutex=RustychromixRunning
+LicenseFile=..\LICENSE.txt
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#Exe}
 WizardStyle=modern
@@ -38,6 +39,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 [Files]
 Source: "{#Files}\{#Exe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Files}\WebView2Loader.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Files}\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Files}\THIRD-PARTY-LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Files}\MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedsWebView2
 

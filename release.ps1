@@ -47,7 +47,7 @@ if (-not (Test-Path $loaderLicense)) {
 $env:RUSTYCHROMIX_SITE = $Site
 Run { cargo test --quiet }
 Run { cargo build --release --quiet }
-Copy-Item "$release\rustychromix.exe", 'vendor\WebView2Loader.dll', $runtime $stage
+Copy-Item "$release\rustychromix.exe", 'vendor\WebView2Loader.dll', 'LICENSE.txt', $runtime $stage
 Sign-File "$stage\rustychromix.exe"
 
 $docs = Join-Path (rustc --print sysroot) 'share\doc'
