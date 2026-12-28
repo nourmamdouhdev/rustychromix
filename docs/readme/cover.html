@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Source of cover.png: msedge --headless --screenshot=cover.png --window-size=1600,800 --allow-file-access-from-files cover.html -->
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; height: 800px; overflow: hidden; background: #ff6a2b linear-gradient(135deg, #ff8a4a, #d9481c); font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; color: #f1f1f3; }
+.window { position: absolute; inset: 56px 64px; background: #202124; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px #0007; }
+.tabs { height: 58px; background: #18191b; display: flex; align-items: flex-end; padding-left: 14px; font-size: 17px; color: #a9adb3; }
+.tab { height: 46px; padding: 0 20px; display: flex; align-items: center; gap: 12px; }
+.tab.on { background: #35363a; color: #fff; border-radius: 12px 12px 0 0; padding-right: 60px; }
+.tab img { width: 22px; }
+.asleep { opacity: .6; }
+.asleep i { width: 12px; height: 12px; border-radius: 50%; background: #6b6f76; }
+.bar { height: 64px; background: #35363a; display: flex; align-items: center; gap: 22px; padding: 0 24px; }
+.bar svg { width: 24px; fill: none; stroke: #d5d7da; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.address { flex: 1; height: 42px; border-radius: 21px; background: #202124; padding: 0 22px; line-height: 41px; font-size: 18px; color: #d5d7da; }
+.page { height: 566px; display: flex; align-items: center; gap: 70px; padding: 0 90px; }
+.page img { width: 290px; }
+h1 { font-size: 92px; line-height: 1; letter-spacing: -3px; font-weight: 700; }
+p { font-size: 34px; line-height: 1.35; margin-top: 24px; color: #c4c7cc; }
+.facts { display: flex; gap: 14px; margin-top: 38px; font-size: 21px; }
+.facts span { background: #303134; border-radius: 24px; padding: 9px 22px; }
+</style>
+<div class="window">
+  <div class="tabs">
+    <div class="tab on"><img src="../../assets/icon.png">Rustychromix</div>
+    <div class="tab asleep"><i></i>Asleep</div>
+    <div class="tab asleep"><i></i>Asleep</div>
+    <div class="tab asleep"><i></i>Asleep</div>
+  </div>
+  <div class="bar">
+    <svg viewBox="0 0 16 16"><path d="M13 8H3M7.500 3.500 3 8l4.500 4.500"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M3 8h10M8.500 3.500 13 8l-4.500 4.500"/></svg>
+    <div class="address">github.com/nourmamdouhdev/rustychromix</div>
+    <svg viewBox="0 0 16 16"><path stroke="#ff7a3d" d="M8 1.500 13.500 3.500v4c0 3.500-2.300 5.800-5.500 7-3.200-1.200-5.500-3.500-5.500-7v-4z"/></svg>
+  </div>
+  <div class="page">
+    <img src="../../assets/icon.svg">
+    <div>
+      <h1>Rustychromix</h1>
+      <p>The browser you already know,<br>with a light shell written in Rust.</p>
+      <div class="facts"><span>Ad blocking built in</span><span>Idle tabs sleep</span><span>Windows</span></div>
+    </div>
+  </div>
+</div>

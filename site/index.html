@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Rustychromix: a light browser for Windows</title>
+<meta name="description" content="A fast-starting Windows browser with tabs, incognito and built-in ad blocking. Free download.">
+<link rel="icon" href="icon.png">
+<style>
+:root { color-scheme: light dark; --bg: #fff; --fg: #1d1d1f; --dim: #5f6368; --box: #f6f4f2; --accent: #d9481c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1b1b1d; --fg: #ececee; --dim: #a3a6ab; --box: #27272a; --accent: #ff8a55; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 860px; margin: auto; padding: 72px 24px; }
+header { text-align: center; }
+header img { width: 128px; height: 128px; }
+h1 { font-size: 46px; line-height: 1.15; margin: 20px 0 8px; letter-spacing: -1px; }
+h2 { font-size: 24px; margin: 56px 0 12px; }
+p, li { color: var(--dim); }
+header p { font-size: 20px; margin: 0 auto 28px; max-width: 560px; }
+.get { display: inline-block; background: #d9481c; color: #fff; font-weight: 600; font-size: 18px; text-decoration: none; padding: 14px 34px; border-radius: 28px; }
+.get:hover { background: #bd3b14; }
+small { display: block; margin-top: 14px; color: var(--dim); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 0; margin-top: 56px; list-style: none; }
+.grid li { background: var(--box); border-radius: 14px; padding: 20px; }
+.grid b { display: block; color: var(--fg); }
+a { color: var(--accent); }
+code { word-break: break-all; font-size: 14px; }
+</style>
+<main>
+<header>
+  <img src="icon.png" alt="">
+  <h1>Rustychromix</h1>
+  <p>A light browser for Windows that works the way you already know, with ad blocking built in.</p>
+  <a class="get" href="RustychromixSetup.exe" download>Download for Windows</a>
+  <small>Beta {{version}} · {{size}} · Windows 10 (1809 or later) and 11, 64-bit · Free</small>
+</header>
+
+<ul class="grid">
+  <li><b>Blocks ads and trackers</b>On from the start, and easy to turn off for a single site.</li>
+  <li><b>Lets idle tabs sleep</b>Tabs you are not using give their memory back and reload when you return.</li>
+  <li><b>Remembers your tabs</b>Close the browser and carry on where you left off.</li>
+  <li><b>Incognito windows</b>History and cookies are gone when you close the window.</li>
+  <li><b>Familiar</b>The tabs, menus and shortcuts you know from other browsers.</li>
+  <li><b>No account</b>Nothing to sign up for, and no usage data collected by us.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+  <li>This is a beta. Extensions and syncing are not supported yet.</li>
+  <li>Pages are shown by Microsoft Edge WebView2, the Chromium engine that comes with Windows. The installer adds it if it is missing.</li>
+  <li>Windows may say that the publisher is unknown. You can compare the file’s SHA-256 with this one:<br><code>{{sha256}}</code></li>
+</ul>
+<p><a href="privacy.html">Privacy</a></p>
+</main>
+</html>
